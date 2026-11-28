@@ -74,7 +74,7 @@ default_vpc_id() {
 lab_subnets() {
   aws ec2 describe-subnets \
     --filters Name=vpc-id,Values="$(default_vpc_id)" Name=default-for-az,Values=true \
-    --query 'Subnets[?AvailabilityZoneId!=`use1-az3`] | sort_by(@,&AvailabilityZone)[:2].SubnetId' \
+    --query "Subnets[?AvailabilityZoneId!='use1-az3'] | sort_by(@,&AvailabilityZone)[:2].SubnetId" \
     --output text | tr '\t' ','
 }
 sg_id() {

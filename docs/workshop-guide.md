@@ -406,7 +406,7 @@ aws ecs register-task-definition \
 ```bash
 export SUBNETS=$(aws ec2 describe-subnets \
   --filters Name=vpc-id,Values=$VPC_ID Name=default-for-az,Values=true \
-  --query 'Subnets[?AvailabilityZoneId!=`use1-az3`] | sort_by(@,&AvailabilityZone)[:2].SubnetId' \
+  --query "Subnets[?AvailabilityZoneId!='use1-az3'] | sort_by(@,&AvailabilityZone)[:2].SubnetId" \
   --output text | tr '\t' ',')
 echo "$SUBNETS"
 ```
