@@ -1,0 +1,29 @@
+%% 1. Arquitectura principal del laboratorio (desplegada y probada en us-east-1)
+flowchart LR
+  dev["👩‍💻 Participante<br/>AWS CloudShell<br/>(AWS CLI + Docker)"]
+  user["🌐 Navegador / curl"]
+  subgraph aws["AWS Cloud · us-east-1"]
+    ecr[("Amazon ECR<br/>cndemo-app:v1")]
+    iam["IAM<br/>cndemo-ecs-task-execution-role"]
+    cw["CloudWatch Logs<br/>/ecs/cndemo"]
+    subgraph vpc["VPC por defecto 172.31.0.0/16"]
+      igw["Internet Gateway"]
+      subgraph sn["Subredes públicas (us-east-1a, us-east-1b)"]
+        subgraph sg["Security Group cndemo-sg · TCP 8080"]
+          task["Tarea Fargate<br/>cloud-native-demo :8080<br/>ENI + IP pública"]
+        end
+      end
+    end
+    subgraph ecs["Amazon ECS · cndemo-cluster"]
+      svc["ECS Service cndemo-service<br/>desiredCount = 1"]
+      td["Task Definition cndemo-task<br/>0.25 vCPU · 512 MB"]
+    end
+  end
+  dev -- "docker push" --> ecr
+  dev -- "aws ecs create-service" --> svc
+  svc -- "usa" --> td
+  svc -- "lanza en Fargate" --> task
+  ecr -- "pull (execution role)" --> task
+  iam -. "asumido por Fargate" .-> task
+  task -- "awslogs" --> cw
+  user -- "HTTP :8080" --> igw --> task

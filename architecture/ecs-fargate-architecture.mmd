@@ -1,0 +1,18 @@
+%% 3. Arquitectura ECS y Fargate: relación entre los objetos
+flowchart TB
+  cluster["ECS Cluster<br/>cndemo-cluster<br/>(agrupación lógica, sin servidores)"]
+  service["ECS Service cndemo-service<br/>desired=1 · rolling · circuit breaker"]
+  td["Task Definition cndemo-task:N<br/>(inmutable y versionada)"]
+  task["Task (Fargate)<br/>microVM aislada"]
+  cont["Contenedor cloud-native-demo<br/>puerto 8080 · health check /health"]
+  eni["ENI (awsvpc)<br/>IP privada + IP pública"]
+  exec["Task Execution Role<br/>(pull ECR, logs)"]
+  trole["Task Role<br/>(no se usa hoy)"]
+  cluster --> service
+  service -- "referencia" --> td
+  service -- "mantiene N tareas" --> task
+  td -- "describe" --> cont
+  task --> cont
+  task --> eni
+  td -. executionRoleArn .-> exec
+  td -. "taskRoleArn (vacío)" .-> trole

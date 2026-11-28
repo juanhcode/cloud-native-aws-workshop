@@ -1,0 +1,22 @@
+%% 5. Flujo completo de ejecución (desde el comando hasta la respuesta HTTP)
+sequenceDiagram
+  autonumber
+  participant P as Participante (CloudShell)
+  participant ECS as Amazon ECS
+  participant F as AWS Fargate
+  participant ECR as Amazon ECR
+  participant CW as CloudWatch Logs
+  participant U as Navegador
+  P->>ECS: register-task-definition (cndemo-task:1)
+  P->>ECS: create-service (desired=1, awsvpc, assignPublicIp)
+  ECS->>F: RunTask → PROVISIONING
+  F->>F: crea la ENI en la subred pública + IP pública
+  F->>ECR: asume el execution role → pull de la imagen (PENDING)
+  ECR-->>F: capas
+  F->>F: inicia el contenedor (RUNNING)
+  F->>CW: stdout/stderr vía awslogs
+  F->>F: health check /health cada 15 s → HEALTHY
+  ECS-->>P: services-stable ✔
+  P->>ECS: describe-tasks → ENI → IP pública
+  U->>F: GET http://IP:8080/
+  F-->>U: 200 OK (cloud-native-demo)

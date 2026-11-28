@@ -1,0 +1,30 @@
+%% 4. Arquitectura evolutiva de producción (CONCEPTUAL - no se despliega en el lab)
+flowchart LR
+  users["Usuarios"] --> r53["Route 53<br/>app.ejemplo.com"]
+  r53 --> waf["AWS WAF"]
+  waf --> alb
+  subgraph aws["AWS Cloud"]
+    acm["ACM<br/>certificado TLS"]
+    gh["GitHub / CodePipeline<br/>CI/CD"] --> ecr[("Amazon ECR")]
+    sm["Secrets Manager"]
+    cw["CloudWatch<br/>Container Insights + alarmas"]
+    subgraph vpc["VPC propia (multi-AZ)"]
+      subgraph pub["Subredes públicas (AZ-a, AZ-b)"]
+        alb["Application Load Balancer<br/>HTTPS 443"]
+        nat["NAT Gateway / VPC endpoints"]
+      end
+      subgraph priv["Subredes privadas (AZ-a, AZ-b)"]
+        t1["Tarea Fargate AZ-a"]
+        t2["Tarea Fargate AZ-b"]
+      end
+    end
+    asg["Service Auto Scaling<br/>target tracking (min 2)"]
+  end
+  acm -.-> alb
+  alb --> t1 & t2
+  ecr --> t1 & t2
+  sm -. secrets .-> t1 & t2
+  t1 & t2 --> cw
+  asg -.-> t1 & t2
+  t1 & t2 --> nat
+  gh -. "nueva revisión + deploy" .-> asg

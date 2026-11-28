@@ -1,0 +1,17 @@
+%% 2. Flujo de publicación de la imagen
+sequenceDiagram
+  autonumber
+  participant CS as AWS CloudShell
+  participant PUB as ECR Public (node:22-alpine)
+  participant IAM as AWS IAM / STS
+  participant ECR as Amazon ECR (cndemo-app)
+  CS->>PUB: docker build (descarga la imagen base)
+  PUB-->>CS: capas de node:22-alpine
+  CS->>CS: npm ci + COPY index.js → cloud-native-demo:v1
+  CS->>IAM: aws ecr get-login-password
+  IAM-->>CS: token temporal (12 h)
+  CS->>ECR: docker login --password-stdin
+  CS->>CS: docker tag → <cuenta>.dkr.ecr.us-east-1.amazonaws.com/cndemo-app:v1
+  CS->>ECR: docker push (solo las capas nuevas)
+  ECR-->>CS: digest sha256:…
+  ECR->>ECR: scan on push (CVE)
