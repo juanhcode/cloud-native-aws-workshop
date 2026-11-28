@@ -1,0 +1,26 @@
+# =============================================================================
+# ALTERNATIVA NO NECESARIA Y NO PROBADA
+# Durante la prueba del 28 nov 2026, AWS CloudShell ejecutó `docker build` y
+# `docker push` sin problemas (Docker Engine 25.0.18), así que la ruta principal
+# del workshop NO usa CodeBuild. Este buildspec se deja como referencia para
+# entornos sin Docker (por ejemplo, CloudShell dentro de una VPC). Antes de
+# usarlo hay que crear un proyecto CodeBuild en modo privilegiado con un rol que
+# pueda hacer push a ECR. Esos pasos NO están documentados ni probados aquí.
+# =============================================================================
+version: 0.2
+env:
+  variables:
+    ECR_REPO: cndemo-app
+    IMAGE_TAG: v1
+phases:
+  pre_build:
+    commands:
+      - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY=$ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRY
+  build:
+    commands:
+      - docker build --platform linux/amd64 -t $REGISTRY/$ECR_REPO:$IMAGE_TAG application/
+  post_build:
+    commands:
+      - docker push $REGISTRY/$ECR_REPO:$IMAGE_TAG
