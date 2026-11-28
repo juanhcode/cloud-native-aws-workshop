@@ -1,0 +1,68 @@
+==> 1. Eventos recientes del servicio (lo primero que hay que mirar)
+2026-11-28T12:49:35.721000-05:00	(service cndemo-service) has reached a steady state.
+2026-11-28T12:49:35.720000-05:00	(service cndemo-service) (deployment ecs-svc/7044000127160162735) deployment completed.
+2026-11-28T12:48:45.515000-05:00	(service cndemo-service) has started 1 tasks: (task 27c1d3a6615c4640bbf47fde7bbbab65).
+==> 2. Despliegues (rolloutState / circuit breaker)
+-----------------------------------------------------------------------------------
+|                                DescribeServices                                 |
++-----------+---------------------------------------------------------------------+
+|  Corriendo|  1                                                                  |
+|  Estado   |  PRIMARY                                                            |
+|  Fallidas |  0                                                                  |
+|  Motivo   |  ECS deployment ecs-svc/7044000127160162735 completed.              |
+|  Rollout  |  COMPLETED                                                          |
+|  TaskDef  |  arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/cndemo-task:3   |
++-----------+---------------------------------------------------------------------+
+==> 3. Tareas detenidas recientemente y su motivo
+(no hay tareas detenidas recientes)
+==> 4. Tareas en ejecución o pendientes (desiredStatus=RUNNING)
+------------------------------------------------------
+|                    DescribeTasks                   |
++-------------+----------------+----------+----------+
+|     AZ      | Conectividad   | Estado   |  Salud   |
++-------------+----------------+----------+----------+
+|  us-east-1b |  CONNECTED     |  RUNNING |  HEALTHY |
++-------------+----------------+----------+----------+
+==> 5. Security Group cndemo-sg: reglas de entrada
+------------------------------------------
+|         DescribeSecurityGroups         |
++------------+--------+--------+---------+
+|    CIDR    | Desde  | Hasta  |  Proto  |
++------------+--------+--------+---------+
+|  0.0.0.0/0 |  8080  |  8080  |  tcp    |
++------------+--------+--------+---------+
+==> 6. Imagen esperada por la Task Definition vs. imágenes en ECR
+-----------------------------------------------------------------------------------
+|                             DescribeTaskDefinition                              |
++--------------+------------------------------------------------------------------+
+|  Imagen      |  <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/cndemo-app:v2      |
+|  Puerto      |  8080                                                            |
+|  Revision    |  3                                                               |
+|  RolEjecucion|  arn:aws:iam::<ACCOUNT_ID>:role/cndemo-ecs-task-execution-role   |
++--------------+------------------------------------------------------------------+
+v2
+==> 7. Políticas del Task Execution Role
+AmazonECSTaskExecutionRolePolicy
+==> 8. Logs recientes (/ecs/cndemo)
+2026-11-28T17:49:27 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:49:40 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:49:42 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:49:57 {"level":"info","method":"GET","path":"/health","status":200,"ms":0}
+2026-11-28T17:50:12 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:50:27 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:50:42 {"level":"info","method":"GET","path":"/health","status":200,"ms":2}
+2026-11-28T17:50:57 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:51:12 {"level":"info","method":"GET","path":"/health","status":200,"ms":0}
+2026-11-28T17:51:27 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:51:42 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:51:57 {"level":"info","method":"GET","path":"/health","status":200,"ms":81}
+2026-11-28T17:52:12 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:52:16 {"level":"info","method":"GET","path":"/hachk.php","status":404,"ms":3}
+2026-11-28T17:52:27 {"level":"info","method":"GET","path":"/health","status":200,"ms":0}
+2026-11-28T17:52:42 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:52:57 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:53:12 {"level":"info","method":"GET","path":"/health","status":200,"ms":0}
+2026-11-28T17:53:27 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:53:42 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+
+Guía de interpretación: docs/troubleshooting.md

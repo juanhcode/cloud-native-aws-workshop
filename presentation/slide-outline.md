@@ -1,6 +1,6 @@
 # Guion de diapositivas: Cloud Native en AWS (22 diapositivas)
 
-Archivo: `Cloud-Native-en-AWS-Workshop.pptx` (plantilla oficial AWS Student Builder Groups, iconos oficiales de AWS). Cada diapositiva tiene notas completas del presentador con explicación, transiciones y preguntas.
+Archivo: `Cloud-Native-en-AWS-Workshop.pptx` (plantilla oficial AWS Architecture Icons — `Template.pptx` —, iconos y grupos oficiales de AWS). Los comandos de las diapositivas 12–18 son copia literal de `docs/workshop-guide.md` (probados en CloudShell). Cada diapositiva tiene notas completas del presentador con explicación, transiciones y preguntas.
 
 | # | Hora | Bloque | Título | Visual |
 |---|---|---|---|---|
