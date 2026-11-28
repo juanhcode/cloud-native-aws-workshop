@@ -25,9 +25,9 @@ Organiza: AWS Student Builder Group – Universidad del Valle
 | 2:25–2:40 | Diseño de la arquitectura | 7–11 | Entender cada componente antes de construirlo |
 | 2:40–3:40 | **Workshop práctico** | 12–16 | Cada asistente despliega en su cuenta |
 | 3:40–3:55 | Validación y troubleshooting | 17–18 | Probar, leer logs y depurar errores reales |
-| 3:55–4:00 | Cierre | 19–21 | Evolución a producción, recursos y **limpieza** |
+| 3:55–4:00 | Cierre | 19–22 | Evolución a producción, recursos y **limpieza** |
 
-> Las novedades de 2026 (`docs/trends-2026.md`) se intercalan en la diapositiva 4 (ecosistema) y en la 19 (producción), y suman 10–12 minutos en total. **No se explica Docker desde cero.**
+> Las novedades de 2026 (`docs/trends-2026.md`) tienen su propia diapositiva (20) y además se intercalan en la 4 (ecosistema), la 6 (Fargate) y la 19 (producción), y suman 10–12 minutos en total. **No se explica Docker desde cero.**
 
 ---
 
