@@ -1,0 +1,18 @@
+==> Creando clúster cndemo-cluster con capacidad FARGATE
+------------------------------
+|        CreateCluster       |
++---------+------------------+
+| Estado  |     Nombre       |
++---------+------------------+
+|  ACTIVE |  cndemo-cluster  |
++---------+------------------+
+==> Log group /ecs/cndemo (retención 1 día para no acumular costos)
+[OK] Log group creado
+-----------------------------------------------------
+|                 DescribeClusters                  |
++-----------------+---------+-------------+---------+
+|     Cluster     | Estado  |  Servicios  | Tareas  |
++-----------------+---------+-------------+---------+
+|  cndemo-cluster |  ACTIVE |  0          |  0      |
++-----------------+---------+-------------+---------+
+Siguiente: ./scripts/06-register-task-definition.sh

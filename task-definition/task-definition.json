@@ -1,0 +1,41 @@
+{
+  "family": "__TASK_FAMILY__",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "__TASK_CPU__",
+  "memory": "__TASK_MEMORY__",
+  "runtimePlatform": {
+    "operatingSystemFamily": "LINUX",
+    "cpuArchitecture": "X86_64"
+  },
+  "executionRoleArn": "__EXEC_ROLE_ARN__",
+  "containerDefinitions": [
+    {
+      "name": "__CONTAINER_NAME__",
+      "image": "__IMAGE_URI__",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": __CONTAINER_PORT__, "protocol": "tcp", "name": "http" }
+      ],
+      "environment": [
+        { "name": "PORT", "value": "__CONTAINER_PORT__" },
+        { "name": "APP_VERSION", "value": "__IMAGE_TAG__" }
+      ],
+      "healthCheck": {
+        "command": ["CMD-SHELL", "wget -q -O /dev/null http://localhost:__CONTAINER_PORT__/health || exit 1"],
+        "interval": 15,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 10
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "__LOG_GROUP__",
+          "awslogs-region": "__AWS_REGION__",
+          "awslogs-stream-prefix": "app"
+        }
+      }
+    }
+  ]
+}

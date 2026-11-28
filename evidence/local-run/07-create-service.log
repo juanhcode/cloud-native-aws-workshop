@@ -1,0 +1,15 @@
+==> Creando Security Group cndemo-sg en vpc-0d2ef83cd6299ed23
+[OK] Security Group creado: sg-0cdd5686086deb5bc
+==> Regla de entrada: TCP 8080 desde 0.0.0.0/0 (solo el puerto de la app)
+[OK] Regla creada
+==> Creando servicio cndemo-service (1 tarea Fargate, IP pública)
+------------------------------------------
+|              CreateService             |
++-----------+---------+------------------+
+| Deseadas  | Estado  |    Servicio      |
++-----------+---------+------------------+
+|  1        |  ACTIVE |  cndemo-service  |
++-----------+---------+------------------+
+==> Esperando a que el servicio sea estable (normalmente 1-3 minutos)...
+[OK] Servicio estable. Siguiente: ./scripts/08-verify-deployment.sh
+./scripts/$s.sh  5.83s user 1.62s system 12% cpu 1:00.81 total

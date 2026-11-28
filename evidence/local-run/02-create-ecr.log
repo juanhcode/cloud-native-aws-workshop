@@ -1,0 +1,6 @@
+==> Creando repositorio ECR cndemo-app
+<ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/cndemo-app
+==> Política de ciclo de vida: conservar solo las 5 imágenes más recientes
+[OK] Lifecycle policy aplicada
+[OK] URI del repositorio: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/cndemo-app
+Siguiente: ./scripts/03-build-and-push.sh

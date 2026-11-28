@@ -1,0 +1,38 @@
+==> Identidad AWS
+------------------------------------------------------------
+|                     GetCallerIdentity                    |
++---------------+------------------------------------------+
+|    Cuenta     |                Identidad                 |
++---------------+------------------------------------------+
+|  <ACCOUNT_ID> |  arn:aws:iam::<ACCOUNT_ID>:user/<IAM_USER>  |
++---------------+------------------------------------------+
+==> Región: us-east-1
+==> AWS CLI: aws-cli/2.17.29 Python/3.11.9 Darwin/27.2.0 exe/x86_64
+==> Docker
+Cliente 29.9.3 | Engine 29.9.3
+[OK] Docker Engine disponible
+==> VPC por defecto
+[OK] VPC por defecto: vpc-0d2ef83cd6299ed23
+==> Internet Gateway
+[OK] IGW: igw-076f6187062cc69af
+==> Subredes públicas por defecto
+----------------------------------------------------------------------
+|                           DescribeSubnets                          |
++------------+-----------+-------------+-----------------------------+
+|     AZ     |   AZ_ID   | IP_publica  |           Subred            |
++------------+-----------+-------------+-----------------------------+
+|  us-east-1a|  use1-az1 |  True       |  subnet-054f223ff00a63c61   |
+|  us-east-1b|  use1-az2 |  True       |  subnet-03f7fa997a2981409   |
+|  us-east-1c|  use1-az4 |  True       |  subnet-00eeb146d8e0a95ff   |
+|  us-east-1d|  use1-az6 |  True       |  subnet-0a4e00b1d83d5c640   |
+|  us-east-1e|  use1-az3 |  True       |  subnet-0208e26ca8437dfa9   |
+|  us-east-1f|  use1-az5 |  True       |  subnet-0e71934ea7d6509fe   |
++------------+-----------+-------------+-----------------------------+
+[OK] Subredes elegidas para el lab: subnet-054f223ff00a63c61,subnet-03f7fa997a2981409
+==> Fargate
+[OK] Proveedor de capacidad FARGATE activo en us-east-1
+==> Permisos (simulación sin crear nada)
+[OK] ecs:ListClusters
+[OK] ecr:DescribeRepositories
+[OK] iam: el rol cndemo-ecs-task-execution-role aún no existe (se creará en el paso 04)
+[OK] Preflight completo. Siguiente: ./scripts/02-create-ecr.sh

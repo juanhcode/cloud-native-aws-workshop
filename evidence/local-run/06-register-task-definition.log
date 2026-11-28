@@ -1,0 +1,11 @@
+==> Generando /Users/juanhoyos/Desktop/Cloud-Native-Workshop-2026/cloud-native-aws-workshop/task-definition/task-definition.rendered.json
+==> Registrando Task Definition cndemo-task
+------------------------------------------------
+|            RegisterTaskDefinition            |
++-----+---------+----------+-------------------+
+| CPU | Estado  | Memoria  |  TaskDefinition   |
++-----+---------+----------+-------------------+
+|  256|  ACTIVE |  512     |  cndemo-task:1    |
++-----+---------+----------+-------------------+
+Siguiente: ./scripts/07-create-service.sh
+./scripts/$s.sh  2.47s user 0.83s system 58% cpu 5.598 total

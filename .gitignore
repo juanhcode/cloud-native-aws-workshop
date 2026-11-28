@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+!evidence/**/*.log
+task-definition/task-definition.rendered.json
+.env
+*.pem

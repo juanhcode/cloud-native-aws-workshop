@@ -1,0 +1,12 @@
+[OK] Rol vinculado AWSServiceRoleForECS ya existe
+[OK] El rol cndemo-ecs-task-execution-role ya existe: se reutiliza
+==> Adjuntando la política administrada AmazonECSTaskExecutionRolePolicy
+==> Verificando políticas del rol
+--------------------------------------
+|      ListAttachedRolePolicies      |
++------------------------------------+
+|  AmazonECSTaskExecutionRolePolicy  |
++------------------------------------+
+[OK] Rol listo: arn:aws:iam::<ACCOUNT_ID>:role/cndemo-ecs-task-execution-role
+[AVISO] IAM es eventualmente consistente: si el paso 07 falla con 'unable to assume role', espera 10-15 s y reintenta.
+Siguiente: ./scripts/05-create-ecs-cluster.sh

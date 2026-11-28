@@ -1,0 +1,36 @@
+==> Estado del servicio
+------------------------------------------------------------------------------------
+|                                 DescribeServices                                 |
++------------+---------------------------------------------------------------------+
+|  Corriendo |  1                                                                  |
+|  Deseadas  |  1                                                                  |
+|  Estado    |  ACTIVE                                                             |
+|  Pendientes|  0                                                                  |
+|  Rollout   |  IN_PROGRESS                                                        |
+|  TaskDef   |  arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task-definition/cndemo-task:1   |
++------------+---------------------------------------------------------------------+
+==> Estado de la tarea
+-----------------------------------------------------------------------------------------------------------
+|                                              DescribeTasks                                              |
++------------+--------------------------------------------------------------------------------------------+
+|  AZ        |  us-east-1a                                                                                |
+|  Estado    |  RUNNING                                                                                   |
+|  Iniciada  |  2026-11-28T12:23:57.383000-05:00                                                          |
+|  Plataforma|  1.4.0                                                                                     |
+|  Salud     |  UNKNOWN                                                                                   |
+|  Tarea     |  arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task/cndemo-cluster/a8609f9d38e2495ca261ab1c842688a1   |
++------------+--------------------------------------------------------------------------------------------+
+[OK] ENI: eni-099f90a478d31f19c  |  IP pública: 184.195.184.50
+==> Probando http://184.195.184.50:8080/health
+{"status":"ok","uptimeSeconds":19}
+==> Probando http://184.195.184.50:8080/info
+{"app":"cloud-native-demo","version":"v1","runtime":"Amazon ECS on AWS Fargate","hostname":"ip-172-31-11-53.ec2.internal","platform":"linux/x64","node":"v22.23.5","region":"us-east-1","startedAt":"2026-11-28T17:23:58.356Z","uptimeSeconds":19,"ecs":{"cluster":"arn:aws:ecs:us-east-1:<ACCOUNT_ID>:cluster/cndemo-cluster","taskArn":"arn:aws:ecs:us-east-1:<ACCOUNT_ID>:task/cndemo-cluster/a8609f9d38e2495ca261ab1c842688a1","family":"cndemo-task:1","availabilityZone":"us-east-1a","launchType":"FARGATE","cpu":0.25,"memoryMiB":512}}
+[OK] GET / -> HTTP 200
+==> Últimos logs en CloudWatch (/ecs/cndemo)
+2026-11-28T17:23:58 {"level":"info","msg":"cloud-native-demo escuchando en el puerto 8080"}
+2026-11-28T17:24:12 {"level":"info","method":"GET","path":"/health","status":200,"ms":24}
+2026-11-28T17:24:16 {"level":"info","method":"GET","path":"/health","status":200,"ms":1}
+2026-11-28T17:24:17 {"level":"info","method":"GET","path":"/info","status":200,"ms":230}
+
+[OK] Abre en tu navegador: http://184.195.184.50:8080
+./scripts/$s.sh  3.49s user 1.09s system 50% cpu 8.975 total
